@@ -5,13 +5,15 @@ Ready to upload to Hostinger WordPress (Appearance -> Themes -> Add New -> Uploa
 - Upload `overcomer-theme.zip` via WordPress Admin -> Appearance -> Themes -> Add New -> Upload Theme.
 - Click Activate.
 
-2. CREATE THE 5 SUB-PAGES (matching the navigation slugs)
+2. CREATE THE SUB-PAGES (matching the navigation and legal slugs)
 In WordPress Admin -> Pages -> Add New, create and publish these pages using these exact slugs (URL permalinks):
-- Services      (slug: services)
-- Pricing       (slug: pricing)
-- About Us      (slug: about-us)
-- FAQs          (slug: faqs)
-- Contact Us    (slug: contact)
+- Services             (slug: services)
+- Pricing              (slug: pricing)
+- About Us             (slug: about-us)
+- FAQs                 (slug: faqs)
+- Contact Us           (slug: contact)
+- Terms & Conditions   (slug: terms-and-conditions)
+- Privacy Policy       (slug: privacy-policy)
 
 3. SET PERMALINKS
 - WordPress Admin -> Settings -> Permalinks -> Select "Post name" -> Save Changes.

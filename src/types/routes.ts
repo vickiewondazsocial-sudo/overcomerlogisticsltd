@@ -1,4 +1,12 @@
-export type AppRoute = '/' | '/services' | '/pricing' | '/about-us' | '/faqs' | '/contact';
+export type AppRoute =
+  | '/'
+  | '/services'
+  | '/pricing'
+  | '/about-us'
+  | '/faqs'
+  | '/contact'
+  | '/terms-and-conditions'
+  | '/privacy-policy';
 
 export const ROUTE_TITLES: Record<AppRoute, string> = {
   '/': 'Overcomer Logistics Ltd | Professional Cleaning Across London',
@@ -7,6 +15,8 @@ export const ROUTE_TITLES: Record<AppRoute, string> = {
   '/about-us': 'About Us | Overcomer Logistics Ltd',
   '/faqs': 'FAQs | Overcomer Logistics Ltd',
   '/contact': 'Contact Us | Overcomer Logistics Ltd',
+  '/terms-and-conditions': 'Terms & Conditions | Overcomer Logistics Ltd',
+  '/privacy-policy': 'Privacy Policy | Overcomer Logistics Ltd',
 };
 
 export function normalizeRoute(pathname: string): AppRoute {
@@ -17,7 +27,9 @@ export function normalizeRoute(pathname: string): AppRoute {
     clean === '/pricing' ||
     clean === '/about-us' ||
     clean === '/faqs' ||
-    clean === '/contact'
+    clean === '/contact' ||
+    clean === '/terms-and-conditions' ||
+    clean === '/privacy-policy'
   ) {
     return clean;
   }

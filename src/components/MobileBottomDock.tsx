@@ -49,7 +49,11 @@ export function MobileBottomDock({
     { route: '/about-us', label: 'About', icon: Info },
   ];
 
-  const isMoreActive = currentRoute === '/faqs' || currentRoute === '/contact';
+  const isMoreActive =
+    currentRoute === '/faqs' ||
+    currentRoute === '/contact' ||
+    currentRoute === '/terms-and-conditions' ||
+    currentRoute === '/privacy-policy';
 
   return (
     <>
@@ -222,6 +226,22 @@ export function MobileBottomDock({
                     <Mail className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                     <span>Contact Us &amp; Opening Hours</span>
                   </span>
+                  <span className="text-xs text-slate-400">→</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleGo('/terms-and-conditions')}
+                  className="flex min-h-[54px] w-full items-center justify-between px-4 text-left text-sm font-semibold text-slate-900 dark:text-slate-100"
+                >
+                  <span>Terms &amp; Conditions</span>
+                  <span className="text-xs text-slate-400">→</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleGo('/privacy-policy')}
+                  className="flex min-h-[54px] w-full items-center justify-between px-4 text-left text-sm font-semibold text-slate-900 dark:text-slate-100"
+                >
+                  <span>Privacy Policy</span>
                   <span className="text-xs text-slate-400">→</span>
                 </button>
                 <button

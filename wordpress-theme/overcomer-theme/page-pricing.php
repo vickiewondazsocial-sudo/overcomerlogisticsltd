@@ -102,9 +102,12 @@ get_header();
 					</div>
 					<div class="oc-field">
 						<label for="pr-postcode">London Postcode</label>
-						<input id="pr-postcode" name="postcode" type="text" class="oc-input" placeholder="e.g. SE9 4TD" />
+						<input id="pr-postcode" name="postcode" type="text" class="oc-input" placeholder="e.g. WC2H 9JQ" />
 					</div>
 					<button type="submit" class="oc-btn oc-btn--primary" style="width:100%;">Confirm Booking Request</button>
+					<p style="font-size:12px;color:var(--ink-muted);text-align:center;margin:0;">
+						Website prices are guides. Subject to our <a class="oc-accent-link" href="<?php echo esc_url( home_url( '/terms-and-conditions/' ) ); ?>">Terms &amp; Conditions</a> and <a class="oc-accent-link" href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>.
+					</p>
 					<div class="oc-form-feedback" role="status" aria-live="polite"></div>
 				</form>
 			</aside>

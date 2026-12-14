@@ -18,7 +18,7 @@ get_header();
 					Overcomer Logistics Ltd provides reliable, detailed and eco-friendly cleaning services across London — helping homeowners, tenants, landlords, builders and commercial clients keep their properties spotless.
 				</p>
 				<p style="margin-top:14px;color:var(--ink-muted);">
-					Based at SE9 4TD in South East London, our background-checked team arrives uniformed, on schedule, and equipped with safe products tailored to every surface.
+					Based at 71-75 Shelton Street, London, England, WC2H 9JQ, our background-checked team arrives uniformed, on schedule, and equipped with safe products tailored to every surface.
 				</p>
 				<div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;">
 					<a class="oc-btn oc-btn--primary" href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>">Get A Quote</a>

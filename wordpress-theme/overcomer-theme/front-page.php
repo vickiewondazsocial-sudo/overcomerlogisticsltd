@@ -13,52 +13,53 @@ get_header();
 	<div class="oc-container">
 		<div class="oc-hero__layout">
 			<div>
-				<p class="oc-eyebrow">Overcomer Logistics Ltd · SE9 4TD, London</p>
+				<p class="oc-eyebrow animate-fade-in delay-100">Overcomer Logistics Ltd · 71-75 Shelton Street, London, WC2H 9JQ</p>
 				<h1 class="oc-h1">
-					Spotless.<br />
-					<span class="oc-hero__word">
+					<span class="animate-word-pop delay-200">Spotless.</span><br />
+					<span class="oc-hero__word animate-word-pop delay-300">
 						Pristine
 						<svg class="oc-hero__squiggle" viewBox="0 0 220 12" fill="none" preserveAspectRatio="none" aria-hidden="true">
 							<path d="M2 8.5C58 2 142 2 218 8.5" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round" />
 						</svg>
 					</span><br />
-					Every Time.
+					<span class="animate-word-pop delay-400">Every</span>
+					<span class="animate-word-pop delay-500">Time.</span>
 				</h1>
-				<p class="oc-lead" style="margin-top: 20px; max-width: 580px;">
+				<p class="oc-lead animate-text-reveal delay-500" style="margin-top: 20px; max-width: 580px;">
 					Professional domestic, end-of-tenancy, builder sparkle and commercial cleaning services across London — reliable, eco-friendly and built around your schedule.
 				</p>
 
-				<div class="oc-hero__actions">
+				<div class="oc-hero__actions animate-scale-in delay-700">
 					<a class="oc-btn oc-btn--primary" href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>">Get A Quote &rarr;</a>
 					<a class="oc-btn oc-btn--outline" href="<?php echo esc_url( home_url( '/services/' ) ); ?>">View Our Services</a>
 				</div>
 
-				<div class="oc-hero__metrics">
+				<div class="oc-hero__metrics animate-fade-up delay-800">
 					<div><strong>100%</strong> Eco-Friendly Supplies</div>
 					<div><strong>5-Star</strong> Client Satisfaction</div>
 					<div><strong>Mon–Sun</strong> Flexible London Slots</div>
 				</div>
 			</div>
 
-			<div>
+			<div class="animate-photo-reveal delay-600">
 				<div class="oc-hero__visual">
 					<img
 						src="<?php echo overcomer_img_url( 'ref_hero_cleaner_1797269111650.jpg' ); ?>"
 						alt="A vetted Overcomer Logistics Ltd cleaner in teal uniform and yellow gloves, ready for the day's work"
 						loading="eager"
 					/>
-					<div class="oc-hero__caption">
+					<div class="oc-hero__caption animate-scale-in delay-1000">
 						<div>
 							<strong style="display:block;font-size:13px;">Vetted London Crew</strong>
 							<span style="color:var(--ink-muted);">Insured · Background-Checked · Eco Supplies</span>
 						</div>
-						<span class="oc-mono" style="color:var(--teal);font-weight:600;">SE9 4TD</span>
+						<span class="oc-mono" style="color:var(--teal);font-weight:600;">WC2H 9JQ</span>
 					</div>
 				</div>
 			</div>
 		</div>
 
-		<div class="oc-callback oc-reveal">
+		<div class="oc-callback animate-slide-up delay-800">
 			<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;">
 				<strong style="font-family:var(--font-display);font-size:16px;">Request a free callback</strong>
 				<span class="oc-mono" style="font-size:12px;color:var(--ink-muted);">Direct: +44 7735 379338</span>
@@ -83,7 +84,7 @@ get_header();
 				</div>
 				<div class="oc-field">
 					<label for="cb-postcode">London Postcode</label>
-					<input id="cb-postcode" name="postcode" type="text" class="oc-input" placeholder="e.g. SE9 4TD" />
+					<input id="cb-postcode" name="postcode" type="text" class="oc-input" placeholder="e.g. WC2H 9JQ" />
 				</div>
 				<button type="submit" class="oc-btn oc-btn--dark">Request Callback</button>
 				<div class="oc-form-feedback" role="status" aria-live="polite" style="grid-column: 1 / -1;"></div>

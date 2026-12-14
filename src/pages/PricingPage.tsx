@@ -11,9 +11,12 @@ import {
   type ServiceId,
 } from '../data/siteData';
 
+import type { AppRoute } from '../types/routes';
+
 interface PricingPageProps {
   selectedService: ServiceId;
   onSelectService: (serviceId: ServiceId) => void;
+  onNavigate?: (route: AppRoute) => void;
 }
 
 interface BookingFormState {
@@ -32,7 +35,7 @@ interface FormErrors {
   postcode?: string;
 }
 
-export function PricingPage({ selectedService, onSelectService }: PricingPageProps) {
+export function PricingPage({ selectedService, onSelectService, onNavigate }: PricingPageProps) {
   const [hours, setHours] = useState(3);
   const [sizeId, setSizeId] = useState<(typeof PROPERTY_SIZES)[number]['id']>('2-bed');
   const [frequencyId, setFrequencyId] = useState<(typeof FREQUENCIES)[number]['id']>('one-off');
@@ -94,7 +97,7 @@ export function PricingPage({ selectedService, onSelectService }: PricingPagePro
       next.phone = 'Please enter a valid UK phone or WhatsApp number.';
     }
     if (!form.postcode.trim() || form.postcode.trim().length < 3) {
-      next.postcode = 'Please enter your London postcode (e.g. SE9 4TD).';
+      next.postcode = 'Please enter your London postcode (e.g. WC2H 9JQ).';
     }
     return next;
   };
@@ -122,16 +125,23 @@ export function PricingPage({ selectedService, onSelectService }: PricingPagePro
       {/* Page Header */}
       <section className="border-b border-slate-200 bg-white py-14 sm:py-16 dark:border-slate-800 dark:bg-[#0D1219]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+          <p className="animate-fade-in delay-100 text-sm font-medium text-emerald-700 dark:text-emerald-400">
             Pricing &amp; Booking
           </p>
           <h1
             className="mt-2 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50"
             style={{ textWrap: 'balance' }}
           >
-            Instant Price Calculator &amp; Booking
+            {['Instant', 'Price', 'Calculator', '&', 'Booking'].map((word, idx) => (
+              <span
+                key={word}
+                className={`inline-block animate-word-pop delay-${(idx + 2) * 100} mr-[0.26em]`}
+              >
+                {word}
+              </span>
+            ))}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="animate-text-reveal delay-600 mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             Select your service, choose your property details, and get an instant price. Book in minutes — no phone tag required.
           </p>
         </div>
@@ -142,7 +152,7 @@ export function PricingPage({ selectedService, onSelectService }: PricingPagePro
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Step 1 & 2 Configurator */}
-            <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-6 dark:border-slate-800 dark:bg-[#111720]">
+            <div className="animate-slide-in-left delay-500 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-6 dark:border-slate-800 dark:bg-[#111720]">
               <div className="space-y-6">
                 <div>
                   <h2 className="font-display text-lg font-bold text-slate-900 dark:text-slate-50">
@@ -492,7 +502,7 @@ export function PricingPage({ selectedService, onSelectService }: PricingPagePro
                         required
                         value={form.postcode}
                         onChange={(e) => setForm({ ...form, postcode: e.target.value })}
-                        placeholder="e.g. SE9 4TD"
+                        placeholder="e.g. WC2H 9JQ"
                         className="mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2.5 text-sm uppercase text-slate-900 placeholder:normal-case placeholder:text-slate-400 focus:border-emerald-700 focus:outline-none focus:ring-2 focus:ring-emerald-700/20 dark:border-slate-700 dark:bg-[#161E29] dark:text-slate-100"
                       />
                       {errors.postcode && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.postcode}</p>}
@@ -534,6 +544,36 @@ export function PricingPage({ selectedService, onSelectService }: PricingPagePro
                   >
                     Book Cleaning (£{estimate.total} Guide)
                   </motion.button>
+
+                  <p className="text-center text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+                    Website prices are guides. Final quotes are confirmed in writing subject to our{' '}
+                    <a
+                      href="/terms-and-conditions"
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate('/terms-and-conditions');
+                        }
+                      }}
+                      className="font-medium text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                    >
+                      Terms &amp; Conditions
+                    </a>{' '}
+                    and{' '}
+                    <a
+                      href="/privacy-policy"
+                      onClick={(e) => {
+                        if (onNavigate) {
+                          e.preventDefault();
+                          onNavigate('/privacy-policy');
+                        }
+                      }}
+                      className="font-medium text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                    >
+                      Privacy Policy
+                    </a>
+                    .
+                  </p>
 
                   <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs text-slate-500 dark:text-slate-400">
                     <a href={`mailto:${BUSINESS_CONTACT.email}`} className="inline-flex items-center gap-1.5 hover:text-slate-900 dark:hover:text-slate-200">

@@ -24,10 +24,10 @@ export function StandardsSection() {
         {/* Our Promise + Team Photography */}
         <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="space-y-5 lg:col-span-5"
           >
             <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
@@ -59,31 +59,49 @@ export function StandardsSection() {
 
             {/* Reference-matched team & detail photography */}
             <div className="grid grid-cols-1 gap-4 pt-2 sm:grid-cols-2 lg:grid-cols-1">
-              <div className="group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+              <motion.div
+                initial={{ opacity: 0, y: 70, scale: 1.02 }}
+                whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 1.05, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className="group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800"
+              >
                 <ResilientImage
                   src={ABOUT_IMAGES.team.src}
                   alt={ABOUT_IMAGES.team.alt}
                   aspectClassName="aspect-[4/3]"
                   className="transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
-              </div>
+              </motion.div>
               <div className="grid grid-cols-2 gap-4">
-                <div className="group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+                <motion.div
+                  initial={{ opacity: 0, y: 60, scale: 1.02 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.95, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800"
+                >
                   <ResilientImage
                     src={ABOUT_IMAGES.detail.src}
                     alt={ABOUT_IMAGES.detail.alt}
                     aspectClassName="aspect-[4/3]"
                     className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
-                </div>
-                <div className="group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 60, scale: 1.02 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  viewport={{ once: true, amount: 0.15 }}
+                  transition={{ duration: 0.95, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                  className="group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800"
+                >
                   <ResilientImage
                     src={ABOUT_IMAGES.eco.src}
                     alt={ABOUT_IMAGES.eco.alt}
                     aspectClassName="aspect-[4/3]"
                     className="transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                   />
-                </div>
+                </motion.div>
               </div>
             </div>
           </motion.div>
@@ -103,10 +121,10 @@ export function StandardsSection() {
               {WHY_CHOOSE_US.map((reason, idx) => (
                 <motion.div
                   key={reason.title}
-                  initial={{ opacity: 0, y: 12 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: 32 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.35, delay: idx * 0.04, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.8, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ y: -2 }}
                   className="rounded-xl border border-slate-200 bg-slate-50 p-5 transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-[#111720] dark:hover:border-slate-700"
                 >
@@ -227,10 +245,10 @@ export function StandardsSection() {
             {PROCESS_STEPS.map((item, idx) => (
               <motion.div
                 key={item.step}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.85, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 className="border-t border-slate-200 pt-5 dark:border-slate-800"
               >
                 <span className="font-mono text-sm font-medium text-emerald-700 tabular-nums dark:text-emerald-400">
@@ -267,10 +285,10 @@ export function StandardsSection() {
             {TESTIMONIALS.map((item, idx) => (
               <motion.blockquote
                 key={item.author}
-                initial={{ opacity: 0, y: 12 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, scale: 0.92, y: 24 }}
+                whileInView={{ opacity: 1, scale: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.8, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -2 }}
                 className="flex w-[84vw] max-w-[340px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50 p-6 transition-colors hover:border-slate-300 md:w-auto md:max-w-none md:rounded-xl dark:border-slate-800 dark:bg-[#111720] dark:hover:border-slate-700"
               >

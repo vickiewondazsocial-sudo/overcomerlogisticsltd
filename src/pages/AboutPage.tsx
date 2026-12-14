@@ -20,16 +20,23 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       {/* Page Banner */}
       <section className="border-b border-slate-200 bg-white py-14 sm:py-16 dark:border-slate-800 dark:bg-[#0D1219]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+          <p className="animate-fade-in delay-100 text-sm font-medium text-emerald-700 dark:text-emerald-400">
             About us
           </p>
           <h1
             className="mt-2 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50"
             style={{ textWrap: 'balance' }}
           >
-            Professional Cleaning Services You Can Trust
+            {['Professional', 'Cleaning', 'Services', 'You', 'Can', 'Trust'].map((word, idx) => (
+              <span
+                key={word}
+                className={`inline-block animate-word-pop delay-${(idx + 2) * 100} mr-[0.26em]`}
+              >
+                {word}
+              </span>
+            ))}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="animate-text-reveal delay-700 mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             At Overcomer Logistics Ltd, we believe a clean environment creates comfort, confidence and productivity.
           </p>
         </div>
@@ -39,7 +46,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <section className="border-b border-slate-200 bg-slate-50 py-14 sm:py-20 dark:border-slate-800 dark:bg-[#090D12]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="space-y-4 lg:col-span-6">
+            <div className="animate-slide-in-left delay-400 space-y-4 lg:col-span-6">
               <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
                 Who We Are
               </p>
@@ -74,7 +81,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
               </div>
             </div>
 
-            <div className="space-y-4 lg:col-span-6">
+            <div className="animate-photo-reveal delay-600 space-y-4 lg:col-span-6">
               <div className="group overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800">
                 <ResilientImage
                   src={ABOUT_IMAGES.team.src}
@@ -201,7 +208,7 @@ export function AboutPage({ onNavigate }: AboutPageProps) {
       <CtaBand
         kicker="Ready to book?"
         title="Send your details for a fixed-price quote — usually within the hour."
-        description="Speak directly with our SE9 dispatch team or calculate an instant estimate online."
+        description="Speak directly with our London team at 71-75 Shelton Street, WC2H 9JQ or calculate an instant estimate online."
         primaryLabel="Get A Quote"
         primaryRoute="/pricing"
         onNavigate={onNavigate}

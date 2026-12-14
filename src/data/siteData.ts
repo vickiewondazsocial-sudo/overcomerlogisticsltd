@@ -60,8 +60,7 @@ export const BUSINESS_CONTACT = {
   phoneHref: 'tel:+447735379338',
   whatsappHref: 'https://wa.me/447735379338',
   email: 'info@overcomerlogisticsltd.com',
-  secondaryEmail: 'sylvesteremakumen@gmail.com',
-  address: 'SE9 4TD, London, UK',
+  address: '71-75 Shelton Street, London, England, WC2H 9JQ',
   hoursShort: 'Mon–Fri 7:30am–10pm, Sat 7:30am–6pm, Sun 9am–12pm',
   hours: [
     { days: 'Monday – Friday', time: '7:30am – 10:00pm' },
@@ -408,17 +407,17 @@ export const ADD_ON_OPTIONS: AddOnOption[] = [
 export const BOROUGH_GROUPS: BoroughGroup[] = [
   {
     id: 'se',
-    region: 'South East London (Base)',
+    region: 'South East London',
     postcodes: 'SE9 · SE3 · SE10 · SE12 · SE13 · SE18',
     areas: ['Eltham', 'Blackheath', 'Greenwich', 'Lee', 'Lewisham', 'Woolwich', 'Chislehurst'],
-    dispatchNote: 'Rapid local dispatch from SE9 4TD within 30 minutes',
+    dispatchNote: 'Rapid mobile team dispatch across South East London within 30 minutes',
   },
   {
     id: 'central',
-    region: 'Central & City of London',
-    postcodes: 'EC1–EC4 · WC1–WC2 · SE1 · W1',
-    areas: ['London Bridge', 'Southwark', 'Bank', 'Clerkenwell', 'Soho', 'Marylebone', 'Westminster'],
-    dispatchNote: 'Early morning (7:30 AM) and evening commercial rounds',
+    region: 'Central & City of London (Registered Office)',
+    postcodes: 'WC2H 9JQ · EC1–EC4 · WC1–WC2 · SE1 · W1',
+    areas: ['Covent Garden', 'London Bridge', 'Southwark', 'Bank', 'Clerkenwell', 'Soho', 'Marylebone', 'Westminster'],
+    dispatchNote: 'Registered office at 71-75 Shelton Street, WC2H 9JQ — rapid central dispatch',
   },
   {
     id: 'east',
@@ -478,7 +477,7 @@ export const FAQ_CATEGORIES: FaqCategory[] = [
       {
         question: 'Which areas do you cover?',
         answer:
-          'We are based in SE9 4TD and cover London and the surrounding boroughs. Send your postcode through the enquiry form and we will confirm coverage straight away.',
+          'We are based at 71-75 Shelton Street, London, England, WC2H 9JQ and cover London and the surrounding boroughs. Send your postcode through the enquiry form and we will confirm coverage straight away.',
       },
     ],
   },
@@ -543,3 +542,237 @@ export const FAQ_ITEMS = [
   FAQ_CATEGORIES[1].items[3],
   FAQ_CATEGORIES[2].items[2],
 ];
+
+export interface LegalSection {
+  index: string;
+  title: string;
+  paragraphs: string[];
+  bullets?: string[];
+  hasPrivacyLink?: boolean;
+}
+
+export const TERMS_SECTIONS: LegalSection[] = [
+  {
+    index: '01',
+    title: 'Services',
+    paragraphs: [
+      'Overcomer Logistics Ltd provides domestic, end of tenancy, builder/sparkle and commercial cleaning. We confirm exactly what is included when you book.',
+    ],
+  },
+  {
+    index: '02',
+    title: 'Prices',
+    paragraphs: [
+      'Website prices are guides. We give you a clear price or estimate before work starts, and we never add charges without your agreement.',
+    ],
+  },
+  {
+    index: '03',
+    title: 'Booking',
+    paragraphs: [
+      'Book by phone, WhatsApp or our online form. Your booking is confirmed once we agree the date, time, service and price with you in writing. Please give accurate details about the property.',
+    ],
+  },
+  {
+    index: '04',
+    title: 'Payment',
+    paragraphs: [
+      'Payment is due on completion by bank transfer, card or cash. We may ask for a deposit on larger jobs.',
+    ],
+  },
+  {
+    index: '05',
+    title: 'Cancelling or changing',
+    paragraphs: [
+      "Give us at least 24 hours' notice and there is no charge. After that, or if we cannot access the property, we may charge 50% of the booked price. If you booked online or by phone, you may have a 14-day legal right to cancel; if you ask us to start within that period, you pay for work already done. If we cancel, we will offer a new date or refund any deposit.",
+    ],
+  },
+  {
+    index: '06',
+    title: 'Access and preparation',
+    paragraphs: [
+      'Make sure we can enter at the agreed time with water and electricity on, and put away valuables, cash and fragile items. For end of tenancy cleans, the property should be empty of your belongings.',
+    ],
+  },
+  {
+    index: '07',
+    title: 'Supplies',
+    paragraphs: [
+      'We bring all products and equipment, included in the price.',
+    ],
+  },
+  {
+    index: '08',
+    title: 'Not included',
+    paragraphs: [
+      'Unless agreed in advance, we do not move heavy furniture, clean outside windows or areas above reachable height, remove rubbish, or treat damaged surfaces. Some stains cannot be fully removed, though we will do our best.',
+    ],
+  },
+  {
+    index: '09',
+    title: 'End of tenancy',
+    paragraphs: [
+      "We clean to a high standard, but cannot guarantee your deposit will be returned, as that is your landlord's or agent's decision. If they raise a problem with our work, tell us within 48 hours with photos or their list, and we will re-clean those areas free of charge.",
+    ],
+  },
+  {
+    index: '10',
+    title: 'Builder/sparkle cleaning',
+    paragraphs: [
+      'Building and dust-heavy work must be finished before we start. Tell us about any site hazards. If a site is unsafe, we may refuse to start or leave, and charge for time lost.',
+    ],
+  },
+  {
+    index: '11',
+    title: 'Our standard and complaints',
+    paragraphs: [
+      'We work with reasonable care and skill. If you are unhappy, tell us within 48 hours, with photos if possible, and we will re-clean. If we cannot put it right, we will agree a fair reduction or refund. Your legal rights are unaffected.',
+    ],
+  },
+  {
+    index: '12',
+    title: 'Damage and loss',
+    paragraphs: [
+      'Report any damage as soon as possible with photos, and we will handle genuine claims fairly. We are not responsible for existing faults, normal wear and tear, or cash and valuables left unsecured.',
+    ],
+  },
+  {
+    index: '13',
+    title: 'Liability',
+    paragraphs: [
+      'Nothing here limits our liability for death or personal injury caused by our negligence, for fraud, or for anything the law does not allow us to limit. We are not responsible for delays outside our control, such as severe weather, illness or travel disruption.',
+    ],
+  },
+  {
+    index: '14',
+    title: 'Respect and safety',
+    paragraphs: [
+      'Please treat our team with respect and keep pets safely away while we clean. We may stop a job and charge for time worked if our staff face abuse, threats or unsafe conditions.',
+    ],
+  },
+  {
+    index: '15',
+    title: 'Your information',
+    paragraphs: [
+      'We use your details only to quote, book and carry out your cleaning, and never sell them.',
+    ],
+    hasPrivacyLink: true,
+  },
+  {
+    index: '16',
+    title: 'Changes and law',
+    paragraphs: [
+      'We may update these terms; the version in place when you book applies. These terms are governed by the law of England and Wales.',
+    ],
+  },
+];
+
+export const PRIVACY_SECTIONS: LegalSection[] = [
+  {
+    index: '01',
+    title: 'Who we are',
+    paragraphs: [
+      'Overcomer Logistics Ltd ("we") provides domestic, end of tenancy, builder/sparkle and commercial cleaning. We are the data controller of your personal information.',
+    ],
+  },
+  {
+    index: '02',
+    title: 'What we collect',
+    paragraphs: [
+      'Our services are for adults, and we do not knowingly collect children’s data.',
+    ],
+    bullets: [
+      'From you: your name, phone number, email, property address and details (size, condition, access, pets, special requests), your service request and messages, and payment details when you pay us. We do not store full card details.',
+      'Automatically, from our website: IP address, browser and device type, pages visited, and cookie data.',
+      'From third parties: letting agents, landlords or property managers who ask us to clean on their behalf may give us your details.',
+    ],
+  },
+  {
+    index: '03',
+    title: 'How and why we use it',
+    paragraphs: [],
+    bullets: [
+      'To quote, book and carry out your cleaning: to reply to enquiries, schedule jobs and handle access. Basis: steps before a contract, performing our contract, and legitimate interests.',
+      'To take payment and keep accounts: Basis: contract and legal obligation.',
+      'To handle complaints, claims and disputes: Basis: legitimate interests and legal obligation.',
+      'To keep our website secure and working: Basis: legitimate interests.',
+      'For analytics cookies: Basis: your consent, which you can withdraw at any time.',
+      'To comply with the law, including requests from tax authorities, regulators, the police or courts.',
+    ],
+  },
+  {
+    index: '04',
+    title: 'Who we share it with',
+    paragraphs: [
+      'We never sell your information. We share it only where necessary with our cleaners and staff, website hosting and technical providers, payment providers and banks, our accountant, insurers and advisers (if there is a claim), communication services (WhatsApp, email, phone), analytics providers (if you accept cookies), letting agents or landlords who booked on your behalf, and authorities where the law requires. All must keep your information secure.',
+    ],
+  },
+  {
+    index: '05',
+    title: 'Transfers outside the UK',
+    paragraphs: [
+      'Some providers may process data outside the UK. We ensure it is protected by lawful safeguards, such as UK-approved standard contract clauses or an adequacy decision.',
+    ],
+  },
+  {
+    index: '06',
+    title: 'Security',
+    paragraphs: [
+      'We use SSL, strong passwords, restricted access and up-to-date software. No online system is completely secure, so please do not send full card numbers by email or WhatsApp.',
+    ],
+  },
+  {
+    index: '07',
+    title: 'How long we keep it',
+    paragraphs: ['We then delete or anonymise it.'],
+    bullets: [
+      'Enquiries that do not become bookings: 12 months',
+      'Customer and job records: 6 years after the service',
+      'Accounting and payment records: 6 years',
+      'Website analytics data: 26 months',
+    ],
+  },
+  {
+    index: '08',
+    title: 'Your rights',
+    paragraphs: [
+      'Under UK data protection law, you may ask to access, correct, delete or restrict the use of your information, object to our use of it based on legitimate interests, receive it in a portable format, or withdraw consent at any time. Contact us at info@overcomerlogisticsltd.com or 07735379338. We may need to verify your identity, and will normally reply within one month, free of charge.',
+    ],
+  },
+  {
+    index: '09',
+    title: 'Cookies',
+    paragraphs: [
+      'Essential cookies keep the site working and need no consent. Analytics cookies (such as Google Analytics) are used only if you accept them. Our cookie banner lets you accept, reject or change your choices, and you can change your mind at any time through our cookie settings or your browser.',
+    ],
+  },
+  {
+    index: '10',
+    title: 'Calls and messages',
+    paragraphs: [
+      'We keep a record of calls, WhatsApp messages and emails with you to manage your booking. WhatsApp and similar services have their own privacy policies.',
+    ],
+  },
+  {
+    index: '11',
+    title: 'Other websites',
+    paragraphs: [
+      'We link to other sites, such as Google Maps and social media, and are not responsible for their privacy practices.',
+    ],
+  },
+  {
+    index: '12',
+    title: 'Complaints',
+    paragraphs: [
+      "Please contact us first so we can put things right. You may also complain to the Information Commissioner's Office: ico.org.uk | 0303 123 1113.",
+    ],
+  },
+  {
+    index: '13',
+    title: 'Changes',
+    paragraphs: [
+      'We may update this policy. The latest version is always on this page, and we will tell you of important changes by a notice on our website.',
+    ],
+  },
+];
+

@@ -21,16 +21,23 @@ export function FaqsPage({ onNavigate }: FaqsPageProps) {
       {/* Page Header */}
       <section className="border-b border-slate-200 bg-white py-14 sm:py-16 dark:border-slate-800 dark:bg-[#0D1219]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+          <p className="animate-fade-in delay-100 text-sm font-medium text-emerald-700 dark:text-emerald-400">
             FAQs
           </p>
           <h1
             className="mt-2 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50"
             style={{ textWrap: 'balance' }}
           >
-            Frequently Asked Questions
+            {['Frequently', 'Asked', 'Questions'].map((word, idx) => (
+              <span
+                key={word}
+                className={`inline-block animate-word-pop delay-${(idx + 2) * 100} mr-[0.26em]`}
+              >
+                {word}
+              </span>
+            ))}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="animate-text-reveal delay-500 mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             Everything clients ask before booking. If your question is not here, call or WhatsApp us — replies are usually within an hour.
           </p>
         </div>
@@ -41,7 +48,7 @@ export function FaqsPage({ onNavigate }: FaqsPageProps) {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             {/* Grouped FAQs */}
-            <div className="space-y-10 lg:col-span-7">
+            <div className="animate-slide-in-left delay-500 space-y-10 lg:col-span-7">
               {FAQ_CATEGORIES.map((category) => (
                 <div key={category.id}>
                   <h2 className="font-display text-xl font-bold text-slate-900 sm:text-2xl dark:text-slate-50">
@@ -88,7 +95,7 @@ export function FaqsPage({ onNavigate }: FaqsPageProps) {
             </div>
 
             {/* London Areas Covered */}
-            <div className="lg:col-span-5">
+            <div className="animate-slide-in-right delay-600 lg:col-span-5">
               <div className="sticky top-24 rounded-xl border border-slate-200 bg-white p-6 sm:p-7 dark:border-slate-800 dark:bg-[#111720]">
                 <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
                   Coverage Areas
@@ -97,7 +104,7 @@ export function FaqsPage({ onNavigate }: FaqsPageProps) {
                   London &amp; Surrounding Boroughs
                 </h2>
                 <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                  Based in SE9 4TD with daily mobile teams across Greater London.
+                  Based at 71-75 Shelton Street, London, England, WC2H 9JQ with daily mobile teams across Greater London.
                 </p>
 
                 <div className="mt-5 grid grid-cols-1 gap-2">

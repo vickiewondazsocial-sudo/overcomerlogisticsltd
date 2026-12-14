@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<p class="oc-footer__about">
 					Professional cleaning solutions tailored for every need. Reliable, detailed and affordable cleaning for homes, landlords and businesses across London — with a satisfaction guarantee on every job.
 				</p>
-				<p class="oc-footer__address">SE9 4TD, London, UK</p>
+				<p class="oc-footer__address">71-75 Shelton Street, London, England, WC2H 9JQ</p>
 			</div>
 
 			<div>
@@ -48,7 +48,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 				<h3 class="oc-footer__heading">Contact</h3>
 				<ul class="oc-footer__list">
 					<li><a class="oc-mono" href="tel:+447735379338">+44 7735 379338</a></li>
-					<li><a href="mailto:sylvesteremakumen@gmail.com">sylvesteremakumen@gmail.com</a></li>
 					<li><a href="mailto:info@overcomerlogisticsltd.com">info@overcomerlogisticsltd.com</a></li>
 					<li class="oc-footer__hours">Mon–Fri 7:30am–10pm, Sat 7:30am–6pm, Sun 9am–12pm</li>
 					<li><a class="oc-accent-link" href="https://wa.me/447735379338" target="_blank" rel="noopener">WhatsApp — Send a message</a></li>
@@ -57,8 +56,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 		</div>
 
 		<div class="oc-footer__bottom">
-			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Overcomer Logistics Ltd. All rights reserved. Registered in England &amp; Wales.</p>
+			<p>&copy; <?php echo esc_html( gmdate( 'Y' ) ); ?> Overcomer Logistics Ltd. All rights reserved. Registered in England &amp; Wales (Company No. 15119883).</p>
 			<div class="oc-footer__mini-links">
+				<a href="<?php echo esc_url( home_url( '/terms-and-conditions/' ) ); ?>">Terms &amp; Conditions</a>
+				<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a>
 				<a href="tel:+447735379338">Call</a>
 				<a href="https://wa.me/447735379338" target="_blank" rel="noopener">WhatsApp</a>
 				<a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>">Get A Quote</a>
@@ -98,7 +99,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="oc-sheet__head">
 			<div>
 				<strong>Overcomer Logistics Ltd</strong>
-				<p>SE9 4TD, London · Mon–Sun</p>
+				<p>71-75 Shelton Street, WC2H 9JQ · Mon–Sun</p>
 			</div>
 			<button type="button" class="oc-sheet__close" id="ocSheetCloseBtn" aria-label="Close">&times;</button>
 		</div>
@@ -109,6 +110,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="oc-sheet__links">
 			<a href="<?php echo esc_url( home_url( '/faqs/' ) ); ?>">FAQs &amp; London Coverage <span>&rarr;</span></a>
 			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>">Contact Us &amp; Opening Hours <span>&rarr;</span></a>
+			<a href="<?php echo esc_url( home_url( '/terms-and-conditions/' ) ); ?>">Terms &amp; Conditions <span>&rarr;</span></a>
+			<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy <span>&rarr;</span></a>
 			<button type="button" id="ocSheetThemeBtn">Switch Light / Dark Theme <span>Switch</span></button>
 		</div>
 	</div>

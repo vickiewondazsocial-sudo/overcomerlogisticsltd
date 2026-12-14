@@ -39,7 +39,13 @@ export function ServicesSection({ selectedService, onSelectService }: ServicesSe
       className="border-b border-slate-200 bg-slate-50 py-14 sm:py-20 lg:py-24 dark:border-slate-800/90 dark:bg-[#090D12]"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <motion.div
+          initial={{ opacity: 0, y: 40, skewY: 2 }}
+          whileInView={{ opacity: 1, y: 0, skewY: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+          className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between"
+        >
           <div className="max-w-2xl">
             <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
               What we do
@@ -54,7 +60,7 @@ export function ServicesSection({ selectedService, onSelectService }: ServicesSe
           <p className="max-w-md text-sm leading-relaxed text-slate-600 dark:text-slate-400">
             Whether it&apos;s a weekly home clean, a tenancy handover, a refurbishment sign-off or an office rota — we have a team and a price for it.
           </p>
-        </div>
+        </motion.div>
 
         {/* Creative Mobile Horizontal Snap-Swipe Service Deck */}
         <div className="mt-8 md:hidden">
@@ -151,14 +157,15 @@ export function ServicesSection({ selectedService, onSelectService }: ServicesSe
           {SERVICES.map((service, index) => {
             const isWide = index === 0 || index === 3;
             const isActive = selectedService === service.id;
+            const slideX = index % 2 === 0 ? -40 : 40;
 
             return (
               <motion.article
                 key={service.id}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ opacity: 0, x: slideX, y: 30, scale: 0.98 }}
+                whileInView={{ opacity: 1, x: 0, y: 0, scale: 1 }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.4, delay: index * 0.06, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.85, delay: index * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -3 }}
                 className={`group flex flex-col justify-between overflow-hidden rounded-xl border bg-white transition-colors duration-200 dark:bg-[#111720] ${
                   isWide ? 'lg:col-span-7' : 'lg:col-span-5'

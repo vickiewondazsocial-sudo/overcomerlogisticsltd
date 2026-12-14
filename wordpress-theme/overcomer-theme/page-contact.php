@@ -24,9 +24,8 @@ get_header();
 					<ul class="oc-footer__list" style="margin-top:14px;">
 						<li><strong>Phone:</strong> <a class="oc-mono oc-accent-link" href="tel:+447735379338">+44 7735 379338</a></li>
 						<li><strong>WhatsApp:</strong> <a class="oc-accent-link" href="https://wa.me/447735379338" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
-						<li><strong>Primary Email:</strong> <a href="mailto:info@overcomerlogisticsltd.com">info@overcomerlogisticsltd.com</a></li>
-						<li><strong>Enquiries Email:</strong> <a href="mailto:sylvesteremakumen@gmail.com">sylvesteremakumen@gmail.com</a></li>
-						<li><strong>Base Address:</strong> <span class="oc-mono">SE9 4TD, London, UK</span></li>
+						<li><strong>Email:</strong> <a href="mailto:info@overcomerlogisticsltd.com">info@overcomerlogisticsltd.com</a></li>
+						<li><strong>Registered Office:</strong> <span class="oc-mono">71-75 Shelton Street, London, England, WC2H 9JQ</span></li>
 					</ul>
 				</div>
 
@@ -68,13 +67,16 @@ get_header();
 					</div>
 					<div class="oc-field">
 						<label for="ct-postcode">Postcode</label>
-						<input id="ct-postcode" name="postcode" type="text" class="oc-input" placeholder="e.g. SE9 4TD" />
+						<input id="ct-postcode" name="postcode" type="text" class="oc-input" placeholder="e.g. WC2H 9JQ" />
 					</div>
 					<div class="oc-field">
 						<label for="ct-message">Property Details &amp; Preferred Date</label>
 						<textarea id="ct-message" name="message" rows="4" class="oc-textarea" placeholder="Tell us property size, bedrooms, or special requests..."></textarea>
 					</div>
 					<button type="submit" class="oc-btn oc-btn--primary">Send Message</button>
+					<p style="font-size:12px;color:var(--ink-muted);margin:0;">
+						By sending an enquiry, you agree we may reply regarding your cleaning request in line with our <a class="oc-accent-link" href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>">Privacy Policy</a> and <a class="oc-accent-link" href="<?php echo esc_url( home_url( '/terms-and-conditions/' ) ); ?>">Terms &amp; Conditions</a>.
+					</p>
 					<div class="oc-form-feedback" role="status" aria-live="polite"></div>
 				</form>
 			</div>

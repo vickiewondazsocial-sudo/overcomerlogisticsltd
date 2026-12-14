@@ -35,19 +35,19 @@ export function Navbar({ currentRoute, onNavigate, theme, onToggleTheme }: Navba
   };
 
   return (
-    <header className="relative lg:sticky lg:top-0 z-40 w-full border-b border-slate-200/80 bg-slate-50/95 backdrop-blur-md transition-colors duration-200 dark:border-slate-800/80 dark:bg-[#090D12]/95">
+    <header className="animate-fade-in delay-100 relative lg:sticky lg:top-0 z-40 w-full border-b border-slate-200/80 bg-slate-50/95 backdrop-blur-md transition-colors duration-200 dark:border-slate-800/80 dark:bg-[#090D12]/95">
       <div className="mx-auto flex h-14 lg:h-16 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
         {/* Zone 1: Single-line Brand Wordmark */}
         <a
           href="/"
           onClick={(e) => handleLinkClick(e, '/')}
-          className="font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 rounded-sm dark:text-slate-50 dark:focus-visible:ring-emerald-400"
+          className="animate-slide-in-left delay-100 font-display text-base font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0 sm:text-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 rounded-sm dark:text-slate-50 dark:focus-visible:ring-emerald-400"
         >
           {BUSINESS_CONTACT.shortBrand}
         </a>
 
         {/* Zone 2: Reference website multi-page links (Desktop) */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-6">
+        <nav aria-label="Primary" className="animate-fade-in delay-200 hidden lg:flex items-center gap-6">
           {NAV_LINKS.map((item) => {
             const isActive = currentRoute === item.route;
             return (
@@ -81,7 +81,7 @@ export function Navbar({ currentRoute, onNavigate, theme, onToggleTheme }: Navba
         </nav>
 
         {/* Zone 3: Phone link, Theme Toggle, Primary CTA */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="animate-fade-in delay-300 flex items-center gap-2 shrink-0">
           <a
             href={BUSINESS_CONTACT.phoneHref}
             className="hidden xl:inline-flex items-center gap-1.5 px-2.5 py-2 font-mono text-xs font-medium text-slate-700 transition-colors hover:text-emerald-700 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 rounded-md dark:text-slate-300 dark:hover:text-emerald-400"

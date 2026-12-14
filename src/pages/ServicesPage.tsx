@@ -25,16 +25,23 @@ export function ServicesPage({ highlightedService, onNavigate }: ServicesPagePro
       {/* Page Banner */}
       <section className="border-b border-slate-200 bg-white py-14 sm:py-16 dark:border-slate-800 dark:bg-[#0D1219]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+          <p className="animate-fade-in delay-100 text-sm font-medium text-emerald-700 dark:text-emerald-400">
             Our Services
           </p>
           <h1
             className="mt-2 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50"
             style={{ textWrap: 'balance' }}
           >
-            Cleaning Services for Every Need
+            {['Cleaning', 'Services', 'for', 'Every', 'Need'].map((word, idx) => (
+              <span
+                key={word}
+                className={`inline-block animate-word-pop delay-${(idx + 2) * 100} mr-[0.26em]`}
+              >
+                {word}
+              </span>
+            ))}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="animate-text-reveal delay-600 mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             From regular home cleaning to post-construction finishing cleans and commercial rotas — professional teams, fixed prices and a satisfaction guarantee.
           </p>
         </div>

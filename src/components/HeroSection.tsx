@@ -38,17 +38,12 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
         {/* Main Hero Split */}
         <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
           {/* Left Narrative Column */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-col justify-between lg:col-span-6 lg:py-2"
-          >
+          <div className="flex flex-col justify-between lg:col-span-6 lg:py-2">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
+              <div className="animate-fade-in delay-100 flex flex-wrap items-center gap-2 text-sm text-slate-600 dark:text-slate-400">
                 <span>Professional cleaning across London</span>
                 <span aria-hidden="true">·</span>
-                <span>SE9 4TD</span>
+                <span>71-75 Shelton Street, London, WC2H 9JQ</span>
               </div>
 
               <h1
@@ -59,8 +54,13 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
                   textWrap: 'balance',
                 }}
               >
-                Committed To{' '}
-                <span className="relative inline-block text-emerald-700 dark:text-emerald-400">
+                <span className="inline-block animate-word-pop delay-200 mr-[0.26em]">
+                  Committed
+                </span>
+                <span className="inline-block animate-word-pop delay-300 mr-[0.26em]">
+                  To
+                </span>
+                <span className="relative inline-block animate-word-pop delay-400 text-emerald-700 dark:text-emerald-400">
                   Pristine
                   <svg
                     viewBox="0 0 180 20"
@@ -75,22 +75,24 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
                       strokeLinecap="round"
                       initial={{ pathLength: 0, opacity: 0 }}
                       animate={{ pathLength: 1, opacity: 1 }}
-                      transition={{ duration: 0.65, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                      transition={{ duration: 0.75, delay: 0.65, ease: [0.16, 1, 0.3, 1] }}
                     />
                   </svg>
                 </span>
                 <br />
-                Spaces
+                <span className="inline-block animate-word-pop delay-500">
+                  Spaces
+                </span>
               </h1>
 
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+              <p className="animate-text-reveal delay-500 mt-6 max-w-xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
                 Overcomer Logistics Ltd is dedicated to transforming homes, offices and commercial environments with professional cleaning services you can trust. We provide reliable, detailed and affordable cleaning solutions designed to create clean, fresh and comfortable spaces.
               </p>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+              <p className="animate-fade-up delay-600 mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
                 Whether you need regular domestic cleaning, end-of-tenancy cleaning, post-renovation cleaning or commercial cleaning, our experienced team delivers exceptional results with attention to every detail.
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-3.5">
+              <div className="animate-scale-in delay-700 mt-8 flex flex-wrap items-center gap-3.5">
                 <motion.button
                   type="button"
                   onClick={onRequestQuote}
@@ -129,7 +131,7 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
               </div>
             </div>
 
-            <div className="mt-8 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:text-sm dark:border-slate-800 dark:text-slate-400">
+            <div className="animate-fade-up delay-800 mt-8 border-t border-slate-200 pt-5 text-xs text-slate-500 sm:text-sm dark:border-slate-800 dark:text-slate-400">
               <span>Our Cleaning Promise:</span>
               <span className="mx-2" aria-hidden="true">·</span>
               <span>Free, no-obligation quotes</span>
@@ -138,15 +140,10 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
               <span className="mx-2" aria-hidden="true">·</span>
               <span>Replies within one working hour</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Right Reference-Matched Cleaner Portrait */}
-          <motion.div
-            initial={{ opacity: 0, scale: 0.985, y: 14 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-6"
-          >
+          <div className="animate-photo-reveal delay-600 lg:col-span-6">
             <div className="group relative h-full min-h-[320px] overflow-hidden rounded-xl border border-slate-200 bg-sky-100/70 dark:border-slate-800 dark:bg-[#111720]">
               <ResilientImage
                 src={HERO_IMAGE.src}
@@ -159,7 +156,7 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/5 to-transparent"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
+              <div className="animate-scale-in delay-1000 pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6">
                 <p className="text-xs font-medium text-slate-100 sm:text-sm">
                   Domestic · End of tenancy · Builder &amp; sparkle · Commercial &amp; office
                 </p>
@@ -168,17 +165,11 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
                 </span>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
 
-        {/* Request a Callback Strip — exact content from reference website */}
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-          className="mt-10 rounded-xl border border-slate-200 bg-slate-50 p-6 sm:p-7 dark:border-slate-800 dark:bg-[#111720]"
-        >
+        {/* Request a Callback Strip */}
+        <div className="animate-slide-up delay-800 mt-10 rounded-xl border border-slate-200 bg-slate-50 p-6 sm:p-7 dark:border-slate-800 dark:bg-[#111720]">
           {cbSent ? (
             <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
               <div className="flex items-center gap-3 text-emerald-700 dark:text-emerald-400">
@@ -272,47 +263,53 @@ export function HeroSection({ onRequestQuote }: HeroSectionProps) {
               )}
             </form>
           )}
-        </motion.div>
+        </div>
 
         {/* Proof Metrics Strip */}
         <div className="mt-10 grid grid-cols-1 gap-6 border-t border-slate-200 pt-8 sm:grid-cols-2 lg:grid-cols-4 dark:border-slate-800">
-          {TRUST_SIGNALS.map((metric, idx) => (
-            <motion.div
-              key={metric.value}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.35, delay: 0.1 + idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="flex flex-col gap-1"
-            >
-              <span className="font-mono text-2xl font-medium tracking-tight text-slate-900 tabular-nums dark:text-slate-50">
-                {metric.value}
-              </span>
-              <span className="text-sm leading-snug text-slate-600 dark:text-slate-400">
-                {metric.label}
-              </span>
-            </motion.div>
-          ))}
+          {TRUST_SIGNALS.map((metric, idx) => {
+            const delayClasses = ['delay-900', 'delay-1000', 'delay-1100', 'delay-1200'];
+            return (
+              <div
+                key={metric.value}
+                className={`animate-scale-in ${delayClasses[idx] || 'delay-1200'} flex flex-col gap-1`}
+              >
+                <span className="font-mono text-2xl font-medium tracking-tight text-slate-900 tabular-nums dark:text-slate-50">
+                  {metric.value}
+                </span>
+                <span className="text-sm leading-snug text-slate-600 dark:text-slate-400">
+                  {metric.label}
+                </span>
+              </div>
+            );
+          })}
         </div>
 
-        {/* Why Overcomer — Professional cleaning you can trust (exact 4 pillars from reference) */}
+        {/* Why Overcomer — Professional cleaning you can trust */}
         <div className="mt-14 border-t border-slate-200 pt-12 dark:border-slate-800">
-          <div className="max-w-2xl">
+          <motion.div
+            initial={{ opacity: 0, y: 36, skewY: 2 }}
+            whileInView={{ opacity: 1, y: 0, skewY: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
+            className="max-w-2xl"
+          >
             <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
               Why Overcomer
             </p>
             <h2 className="mt-1.5 font-display text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-slate-50">
               Professional cleaning you can trust
             </h2>
-          </div>
+          </motion.div>
 
           <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {WHY_OVERCOMER_PILLARS.map((pillar, idx) => (
               <motion.div
                 key={pillar.title}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.35, delay: idx * 0.05, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.8, delay: idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -3 }}
                 className="rounded-xl border border-slate-200 bg-slate-50/70 p-6 transition-colors hover:border-slate-300 dark:border-slate-800 dark:bg-[#111720] dark:hover:border-slate-700"
               >

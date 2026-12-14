@@ -44,7 +44,7 @@ get_header();
 							<span>+</span>
 						</button>
 						<div class="oc-faq-panel">
-							We are based in SE9 4TD and cover London and the surrounding boroughs. Send your postcode through the enquiry form and we will confirm coverage straight away.
+							We are based at 71-75 Shelton Street, London, England, WC2H 9JQ and cover London and the surrounding boroughs. Send your postcode through the enquiry form and we will confirm coverage straight away.
 						</div>
 					</div>
 				</div>

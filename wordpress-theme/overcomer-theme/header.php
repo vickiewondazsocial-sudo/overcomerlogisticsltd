@@ -29,13 +29,13 @@ $current_path = trim( parse_url( add_query_arg( array() ), PHP_URL_PATH ), '/' )
 
 <a class="oc-skip" href="#oc-main"><?php esc_html_e( 'Skip to content', 'overcomer-theme' ); ?></a>
 
-<header class="oc-header">
+<header class="oc-header animate-fade-in delay-100">
 	<div class="oc-container oc-header__inner">
-		<a class="oc-brand" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+		<a class="oc-brand animate-slide-in-left delay-100" href="<?php echo esc_url( home_url( '/' ) ); ?>">
 			Overcomer Logistics Ltd
 		</a>
 
-		<nav class="oc-nav" aria-label="Primary">
+		<nav class="oc-nav animate-fade-in delay-200" aria-label="Primary">
 			<a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="oc-nav__link <?php echo is_front_page() ? 'is-active' : ''; ?>">Home</a>
 			<a href="<?php echo esc_url( home_url( '/services/' ) ); ?>" class="oc-nav__link <?php echo is_page( 'services' ) ? 'is-active' : ''; ?>">Services</a>
 			<a href="<?php echo esc_url( home_url( '/pricing/' ) ); ?>" class="oc-nav__link <?php echo is_page( 'pricing' ) ? 'is-active' : ''; ?>">Pricing</a>
@@ -44,7 +44,7 @@ $current_path = trim( parse_url( add_query_arg( array() ), PHP_URL_PATH ), '/' )
 			<a href="<?php echo esc_url( home_url( '/contact/' ) ); ?>" class="oc-nav__link <?php echo is_page( 'contact' ) ? 'is-active' : ''; ?>">Contact Us</a>
 		</nav>
 
-		<div class="oc-header__actions">
+		<div class="oc-header__actions animate-fade-in delay-300">
 			<a class="oc-phone-pill" href="tel:+447735379338">+44 7735 379338</a>
 			<a class="oc-mobile-call" href="tel:+447735379338" aria-label="Call Overcomer Logistics">
 				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>

@@ -2,6 +2,11 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle2, Clock, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import { motion } from 'motion/react';
 import { BUSINESS_CONTACT } from '../data/siteData';
+import type { AppRoute } from '../types/routes';
+
+interface ContactPageProps {
+  onNavigate?: (route: AppRoute) => void;
+}
 
 interface ContactFormState {
   name: string;
@@ -20,7 +25,7 @@ interface ContactErrors {
   consent?: string;
 }
 
-export function ContactPage() {
+export function ContactPage({ onNavigate }: ContactPageProps) {
   const [form, setForm] = useState<ContactFormState>({
     name: '',
     phone: '',
@@ -68,16 +73,23 @@ export function ContactPage() {
       {/* Page Header */}
       <section className="border-b border-slate-200 bg-white py-14 sm:py-16 dark:border-slate-800 dark:bg-[#0D1219]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <p className="text-sm font-medium text-emerald-700 dark:text-emerald-400">
+          <p className="animate-fade-in delay-100 text-sm font-medium text-emerald-700 dark:text-emerald-400">
             Contact us
           </p>
           <h1
             className="mt-2 max-w-3xl font-display text-4xl font-bold tracking-tight text-slate-900 sm:text-5xl dark:text-slate-50"
             style={{ textWrap: 'balance' }}
           >
-            Get In Touch
+            {['Get', 'In', 'Touch'].map((word, idx) => (
+              <span
+                key={word}
+                className={`inline-block animate-word-pop delay-${(idx + 2) * 100} mr-[0.26em]`}
+              >
+                {word}
+              </span>
+            ))}
           </h1>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
+          <p className="animate-text-reveal delay-500 mt-4 max-w-2xl text-base leading-relaxed text-slate-600 sm:text-lg dark:text-slate-300">
             Ready for a cleaner space? Contact Overcomer Logistics Ltd today for professional cleaning services.
           </p>
         </div>
@@ -88,7 +100,7 @@ export function ContactPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             {/* Left: Contact Information & Opening Hours */}
-            <div className="space-y-6 lg:col-span-5">
+            <div className="animate-slide-in-left delay-500 space-y-6 lg:col-span-5">
               <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-[#111720]">
                 <h2 className="font-display text-xl font-bold text-slate-900 dark:text-slate-50">
                   Contact Information
@@ -131,23 +143,13 @@ export function ContactPage() {
                     <Mail className="mt-0.5 h-4 w-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
                     <div>
                       <dt className="text-xs font-medium text-slate-500 dark:text-slate-400">Email</dt>
-                      <dd className="mt-0.5 space-y-1">
-                        <div>
-                          <a
-                            href={`mailto:${BUSINESS_CONTACT.secondaryEmail}`}
-                            className="text-slate-900 hover:text-emerald-700 dark:text-slate-100 dark:hover:text-emerald-400"
-                          >
-                            {BUSINESS_CONTACT.secondaryEmail}
-                          </a>
-                        </div>
-                        <div>
-                          <a
-                            href={`mailto:${BUSINESS_CONTACT.email}`}
-                            className="text-slate-700 hover:text-emerald-700 dark:text-slate-300 dark:hover:text-emerald-400"
-                          >
-                            {BUSINESS_CONTACT.email}
-                          </a>
-                        </div>
+                      <dd className="mt-0.5">
+                        <a
+                          href={`mailto:${BUSINESS_CONTACT.email}`}
+                          className="text-slate-900 hover:text-emerald-700 dark:text-slate-100 dark:hover:text-emerald-400"
+                        >
+                          {BUSINESS_CONTACT.email}
+                        </a>
                       </dd>
                     </div>
                   </div>
@@ -208,7 +210,7 @@ export function ContactPage() {
             </div>
 
             {/* Right: Contact Form */}
-            <div className="rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-[#111720]">
+            <div className="animate-slide-in-right delay-600 rounded-xl border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7 dark:border-slate-800 dark:bg-[#111720]">
               {submittedRef ? (
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
@@ -346,7 +348,35 @@ export function ContactPage() {
                         onChange={(e) => setForm({ ...form, consent: e.target.checked })}
                         className="mt-0.5 h-4 w-4 rounded border-slate-300 text-emerald-700 focus:ring-emerald-700"
                       />
-                      <span>I agree that Overcomer Logistics Ltd may contact me about this enquiry.</span>
+                      <span>
+                        I agree that Overcomer Logistics Ltd may contact me about this enquiry in line with the{' '}
+                        <a
+                          href="/privacy-policy"
+                          onClick={(e) => {
+                            if (onNavigate) {
+                              e.preventDefault();
+                              onNavigate('/privacy-policy');
+                            }
+                          }}
+                          className="font-medium text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                        >
+                          Privacy Policy
+                        </a>{' '}
+                        and{' '}
+                        <a
+                          href="/terms-and-conditions"
+                          onClick={(e) => {
+                            if (onNavigate) {
+                              e.preventDefault();
+                              onNavigate('/terms-and-conditions');
+                            }
+                          }}
+                          className="font-medium text-emerald-700 underline underline-offset-2 dark:text-emerald-400"
+                        >
+                          Terms &amp; Conditions
+                        </a>
+                        .
+                      </span>
                     </label>
                     {errors.consent && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{errors.consent}</p>}
                   </div>

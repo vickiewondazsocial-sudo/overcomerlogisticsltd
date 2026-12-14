@@ -110,14 +110,6 @@ export function Footer({ onNavigate }: FooterProps) {
               </li>
               <li>
                 <a
-                  href={`mailto:${BUSINESS_CONTACT.secondaryEmail}`}
-                  className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
-                >
-                  {BUSINESS_CONTACT.secondaryEmail}
-                </a>
-              </li>
-              <li>
-                <a
                   href={`mailto:${BUSINESS_CONTACT.email}`}
                   className="transition-colors hover:text-slate-900 dark:hover:text-slate-100"
                 >
@@ -142,8 +134,22 @@ export function Footer({ onNavigate }: FooterProps) {
         </div>
 
         <div className="mt-8 flex flex-col items-start justify-between gap-4 text-xs text-slate-500 sm:flex-row sm:items-center dark:text-slate-500">
-          <p>&copy; 2026 {BUSINESS_CONTACT.companyName}. All rights reserved. Registered in England &amp; Wales.</p>
+          <p>&copy; 2026 {BUSINESS_CONTACT.companyName}. All rights reserved. Registered in England &amp; Wales (Company No. 15119883).</p>
           <div className="flex flex-wrap items-center gap-5">
+            <a
+              href="/terms-and-conditions"
+              onClick={(e) => handleRoute(e, '/terms-and-conditions')}
+              className="hover:text-slate-900 dark:hover:text-slate-300"
+            >
+              Terms &amp; Conditions
+            </a>
+            <a
+              href="/privacy-policy"
+              onClick={(e) => handleRoute(e, '/privacy-policy')}
+              className="hover:text-slate-900 dark:hover:text-slate-300"
+            >
+              Privacy Policy
+            </a>
             <a href={BUSINESS_CONTACT.phoneHref} className="hover:text-slate-900 dark:hover:text-slate-300">
               Call
             </a>

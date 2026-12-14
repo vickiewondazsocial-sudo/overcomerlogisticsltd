@@ -9,7 +9,9 @@ import { ContactPage } from './pages/ContactPage';
 import { FaqsPage } from './pages/FaqsPage';
 import { HomePage } from './pages/HomePage';
 import { PricingPage } from './pages/PricingPage';
+import { PrivacyPage } from './pages/PrivacyPage';
 import { ServicesPage } from './pages/ServicesPage';
+import { TermsPage } from './pages/TermsPage';
 import { normalizeRoute, ROUTE_TITLES, type AppRoute } from './types/routes';
 
 function getInitialTheme(): 'light' | 'dark' {
@@ -106,11 +108,14 @@ export default function App() {
                 <PricingPage
                   selectedService={selectedService}
                   onSelectService={setSelectedService}
+                  onNavigate={navigate}
                 />
               )}
               {currentRoute === '/about-us' && <AboutPage onNavigate={navigate} />}
               {currentRoute === '/faqs' && <FaqsPage onNavigate={navigate} />}
-              {currentRoute === '/contact' && <ContactPage />}
+              {currentRoute === '/contact' && <ContactPage onNavigate={navigate} />}
+              {currentRoute === '/terms-and-conditions' && <TermsPage onNavigate={navigate} />}
+              {currentRoute === '/privacy-policy' && <PrivacyPage onNavigate={navigate} />}
             </motion.div>
           </AnimatePresence>
         </main>
