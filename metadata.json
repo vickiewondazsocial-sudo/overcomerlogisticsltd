@@ -1,0 +1,6 @@
+{
+  "name": "Overcomer Logistics Ltd",
+  "description": "Eco-friendly domestic, commercial, end-of-tenancy, and post-build cleaning services across Greater London.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
